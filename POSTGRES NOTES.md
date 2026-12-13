@@ -96,6 +96,7 @@
   ```sql
   REFRESH MATERIALIZED VIEW my_mat_view;
   REFRESH MATERIALIZED VIEW CONCURRENTLY my_mat_view; -- Requires a UNIQUE index; avoids blocking reads
+  Where to inspect them: You check the built-in system view pg_stat_activity along with pg_blocking_pids(pid) to see who is running, who is waiting, and which session (pid) is blocking them
   ```
 * **Best for:** Expensive aggregations, analytical queries, or dashboards where fast reads matter more than instant real-time updates.
 
@@ -103,3 +104,8 @@
 
 HAVING COUNT(*) FILTER (WHERE o.status = 'completed') = 0;
 fopr getting out of dead or forever working query - **SELECT pg_terminate_backend(12345);**
+
+1. Always needed (Schema): Give USAGE on the schema so the user can actually open the door and reach the table.
+2. Always needed (Table): Give SELECT, INSERT, UPDATE, DELETE on the table for the specific actions you want them to perform.
+3. Only when needed (Sequence): Give USAGE, SELECT on sequences only if the user is doing INSERT on a table that auto-generates IDs (like SERIAL or IDENTITY).
+	• Bonus detail: If a user is read-only (only has SELECT on the table), you don't even need to give them sequence permissions—just schema USAGE + table SELECT.
