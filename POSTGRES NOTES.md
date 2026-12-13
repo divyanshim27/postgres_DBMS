@@ -101,10 +101,5 @@
 
 ---
 
-## 5. Top Interview Rapid-Fire Prompts
-
-1. **MVCC & `VACUUM`:** Why doesn't `UPDATE` overwrite a row in place in PostgreSQL, and what does `VACUUM` do vs. `VACUUM FULL`?
-2. **Index Selection & SARGability:** Why might PostgreSQL pick a `Seq Scan` over an index, and when would you choose `GIN` or `GiST` over `B-Tree`?
-3. **3NF vs. BCNF:** How can a table be in 3NF yet violate BCNF, and how do you fix it?
-4. **Transactions & Isolation:** What happens to an open transaction in PostgreSQL if one statement inside it fails, and how do `READ COMMITTED`, `REPEATABLE READ`, and `SERIALIZABLE` differ?
-5. **Views vs. Materialized Views:** When do you use `REFRESH MATERIALIZED VIEW CONCURRENTLY`, and what prerequisite does it require?
+HAVING COUNT(*) FILTER (WHERE o.status = 'completed') = 0;
+fopr getting out of dead or forever working query - **SELECT pg_terminate_backend(12345);**
